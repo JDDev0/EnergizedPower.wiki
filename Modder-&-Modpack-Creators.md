@@ -5,7 +5,7 @@ Currently only recipes and the energized power book can be configured, in future
 # Recipes
 Recipes can be added via configuration files like any other recipe.
 
-### Charger
+## Charger
 Example for charging Copper Ingots to get Energized Copper Ingots:
 ```json
 {
@@ -25,7 +25,7 @@ Explanation:
 - `energy`: The amount of energy in FE which is required to charge the ingredient
 - `output`: The output item stack (Count must be 1)
 
-### Energizer
+## Energizer
 Example for energizing Copper Ingots to get Energized Copper Ingots:
 ```json
 {
@@ -45,7 +45,7 @@ Explanation:
 - `energy`: The amount of energy in FE which is required to charge the ingredient
 - `output`: The output item stack (Count must be 1)
 
-### Crusher
+## Crusher
 Example for crushing Cobbelstone blocks to get Gravel:
 ```json
 {
@@ -64,7 +64,7 @@ Explanation:
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `output`: The output item stack (Count must be 1)
 
-### Sawmill
+## Sawmill
 Example for sawing Oak Logs to get Oak Planks:
 ```json
 {
