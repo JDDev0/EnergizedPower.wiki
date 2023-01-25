@@ -1,5 +1,7 @@
 If you are creating mods and want to interact with Energized Power, this page is for you!
 
+Currently only recipes and the energized power book can be configured, in future releases all energy transfer rates, capacity values, consumption and production rates/factors can be configured.
+
 # Recipes
 Recipes can be added via configuration files like any other recipe.
 
@@ -81,3 +83,6 @@ Example for sawing Oak Logs to get Oak Planks:
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `output`: The output item stack (Min count: 1, max count: 64)
 - `sawdustAmount`: The amount of sawdust produced by the recipe (Will be put in the sawdust output slot) (Min count: 0, max count: 64) (If the count is set to 0, the sawdust output slot won't be used by the recipe)
+
+# Energized Power Book
+[WIP]
