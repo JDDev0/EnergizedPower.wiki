@@ -105,7 +105,7 @@ Example for sawing Jukebox to get Oak Planks:
 - `type`: Must be set to `energizedpower:sawmill`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `output`: The output item stack (Min count: 1, max count: 64)
-- `secondaryOutput`: The secondary output item stack (Min count: 0, max count: 64), If the count is set to 0 now secondary output will be produced.
+- `secondaryOutput`: The secondary output item stack (Min count: 0, max count: 64), If the count is set to 0, no secondary output will be produced.
 
 # Energized Power Book
 [WIP]
