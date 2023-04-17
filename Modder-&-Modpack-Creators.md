@@ -43,7 +43,7 @@ Explanation:
 - `type`: Must be set to `energizedpower:energizer`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `energy`: The amount of energy in FE which is required to charge the ingredient
-- `output`: The output item stack (Count must be 1)
+- `output`: The output item stack (Min count: 1, max count: 64)
 
 ## Crusher
 Example for crushing Cobbelstone blocks to get Gravel:
@@ -62,7 +62,7 @@ Example for crushing Cobbelstone blocks to get Gravel:
 Explanation:
 - `type`: Must be set to `energizedpower:crusher`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `output`: The output item stack (Count must be 1)
+- `output`: The output item stack (Min count: 1, max count: 64)
 
 ## Sawmill
 Example for sawing Oak Logs to get Oak Planks:
@@ -106,6 +106,25 @@ Example for sawing Jukebox to get Oak Planks:
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `output`: The output item stack (Min count: 1, max count: 64)
 - `secondaryOutput`: The secondary output item stack (Min count: 0, max count: 64), If the count is set to 0, no secondary output will be produced.
+
+## Compressor [v1.5.0 and newer]
+Example for compressing Copper Ingots to get Copper Plates:
+```json
+{
+  "type": "energizedpower:compressor",
+  "ingredient": {
+    "tag": "forge:ingots/copper"
+  },
+  "output": {
+    "item": "energizedpower:copper_plate"
+  }
+}
+```
+
+Explanation:
+- `type`: Must be set to `energizedpower:compressor`
+- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+- `output`: The output item stack (Min count: 1, max count: 64)
 
 # Energized Power Book
 [WIP]
