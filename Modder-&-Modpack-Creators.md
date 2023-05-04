@@ -185,5 +185,24 @@ Explanation:
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element]
   - `percentages`: An array of double values. More than 4 values can be used but excess items will vanish. If a percentage of 100% is used, it must be within the first 4 elements to guarantee that it won't vanish. Every element is independent from other elements and represents the change to add 1 to the final output count. (e.g. The item count for the array `[0.75, 0.25]` would be at least 0 and at most 2. There is a 75% chance the first element would add 1 to the final output count and there is a 25% chance the second element would add 1 to the final output count. The general odds would be the following (count is 0: 18.75%, count is 1: 62.5%, count is 2: 18.75%)) (Another example: `[1, 0.33, 0.33]` -> (count is 0: 0%, count is 1: 44.89%, count is 2: 44.22%, count is 3: 10.89%))
 
+### Plant Growth Chamber - Fertilizer [v1.6.0 and newer]
+Example Bone Meal fertilizer:
+```json
+{
+  "type": "energizedpower:plant_growth_chamber_fertilizer",
+  "ingredient": {
+    "item": "minecraft:bone_meal"
+  },
+  "speedMultiplier": 1.5,
+  "energyConsumptionMultiplier": 3.0
+}
+```
+
+Explanation:
+- `type`: Must be set to `energizedpower:plant_growth_chamber_fertilizer`
+- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+- `speedMultiplier`: A double value by which the `ticks` value from `Plant Growth Chamber` recipes is divided.
+- `energyConsumptionMultiplier`: A double value by which the energy consumption per tick value of the `Plant Growth Chamber` is multiplied.
+
 # Energized Power Book
 [WIP]
