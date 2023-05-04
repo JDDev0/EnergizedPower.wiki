@@ -126,5 +126,64 @@ Explanation:
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `output`: The output item stack (Min count: 1, max count: 64)
 
+## Plant Growth Chamber
+Example 1 for growing Beetroot Seeds to get Beetroots:
+```
+{
+  "type": "energizedpower:plant_growth_chamber",
+  "ingredient": {
+    "item": "minecraft:beetroot_seeds"
+  },
+  "ticks": 16000,
+  "outputs": [
+    {
+      "output": {
+        "item": "minecraft:beetroot_seeds"
+      },
+      "percentages": [1.0, 0.33, 0.33]
+    },
+    {
+      "output": {
+        "item": "minecraft:beetroot"
+      },
+      "percentages": [1.0, 0.75, 0.25, 0.25]
+    }
+  ]
+}
+```
+
+Example 2 for growing Potato to get Potatoes:
+```
+{
+  "type": "energizedpower:plant_growth_chamber",
+  "ingredient": {
+    "item": "minecraft:potato"
+  },
+  "ticks": 16000,
+  "outputs": [
+    {
+      "output": {
+        "item": "minecraft:potato"
+      },
+      "percentages": [1.0, 0.75, 0.25, 0.25]
+    },
+    {
+      "output": {
+        "item": "minecraft:poisonous_potato"
+      },
+      "percentages": [0.125]
+    }
+  ]
+}
+```
+
+Explanation:
+- `type`: Must be set to `energizedpower:plant_growth_chamber`
+- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+- `ticks`: The amount of ticks the recipe takes without using fertilizers
+- `outputs`: A list of outputs [Each contains an `output` and a `percentages` element]
+  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element]
+  - `percentages`: An array of double values. More than 4 values can be used but excess items will vanish. If a percentage of 100% is used, it must be within the first 4 elements to guarantee that it won't vanish. Every element is independent from other elements and represents the change to add 1 to the final output count. (e.g. The item count for the array `[0.75, 0.25]` would be at least 0 and at most 2. There is a 75% chance the first element would add 1 to the final output count and there is a 25% chance the second element would add 1 to the final output count. The general odds would be the following (count is 0: 18.75%, count is 1: 62.5%, count is 2: 18.75%)) (Another example: `[1, 0.33, 0.33]` -> (count is 0: 0%, count is 1: 44.89%, count is 2: 44.22%, count is 3: 10.89%))
+
 # Energized Power Book
 [WIP]
