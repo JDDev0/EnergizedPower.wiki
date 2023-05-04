@@ -126,9 +126,9 @@ Explanation:
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `output`: The output item stack (Min count: 1, max count: 64)
 
-## Plant Growth Chamber
+## Plant Growth Chamber [v1.6.0 and newer]
 Example 1 for growing Beetroot Seeds to get Beetroots:
-```
+```json
 {
   "type": "energizedpower:plant_growth_chamber",
   "ingredient": {
@@ -153,7 +153,7 @@ Example 1 for growing Beetroot Seeds to get Beetroots:
 ```
 
 Example 2 for growing Potato to get Potatoes:
-```
+```json
 {
   "type": "energizedpower:plant_growth_chamber",
   "ingredient": {
