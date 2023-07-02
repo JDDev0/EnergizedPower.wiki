@@ -207,6 +207,6 @@ Explanation:
 
 # Energized Power Book
 Folder: `assets/<name>/book_pages/chapters/<####_chapter_id>/<####_sub_chapter_id>/.../<####_page_id>.json`<br>
-- `####`: Number for sorting chapters and pages (Last digit should be 0 to allow for insertion of up to 9 pages between 2 pages)
+- `####`: Number for sorting chapters and pages (Last digit should be 0 to allow for insertion of up to 9 chapters/pages between 2 chapters/pages)
 
 [WIP]
