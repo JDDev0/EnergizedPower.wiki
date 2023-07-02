@@ -206,7 +206,7 @@ Explanation:
 - `energyConsumptionMultiplier`: A double value by which the energy consumption per tick value of the `Plant Growth Chamber` is multiplied.
 
 # Energized Power Book
-Folder: `assets/<name>/book_pages/chapters/<####_chapter_name>/<####_sub_chapter_name>/.../<####_page_id>.json`<br>
+Folder: `assets/<name>/book_pages/chapters/<####_chapter_id>/<####_sub_chapter_id>/.../<####_page_id>.json`<br>
 - `####`: Number for sorting chapters and pages (Last digit should be 0 to allow for insertion of up to 9 pages between 2 pages)
 
 [WIP]
