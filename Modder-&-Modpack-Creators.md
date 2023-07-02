@@ -3,7 +3,8 @@ If you are creating mods and want to interact with Energized Power, this page is
 Currently only recipes and the energized power book can be configured, in future releases all energy transfer rates, capacity values, consumption and production rates/factors can be configured.
 
 # Recipes
-Recipes can be added via configuration files like any other recipe.
+Recipes can be added via configuration files like any other recipe.<br>
+Folder: `data/<name>/recipes/<folder_1>/<folder_2>/.../<recipe_id>.json`
 
 ## Charger
 Example for charging Copper Ingots to get Energized Copper Ingots:
@@ -205,4 +206,7 @@ Explanation:
 - `energyConsumptionMultiplier`: A double value by which the energy consumption per tick value of the `Plant Growth Chamber` is multiplied.
 
 # Energized Power Book
+Folder: `assets/<name>/book_pages/chapters/<####_chapter_name>/<####_sub_chapter_name>/.../<####_page_id>.json`<br>
+- `####`: Number for sorting chapters and pages (Last digit should be 0 to allow for insertion of up to 9 pages between 2 pages)
+
 [WIP]
