@@ -182,9 +182,9 @@ Explanation:
 - `type`: Must be set to `energizedpower:plant_growth_chamber`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `ticks`: The amount of ticks the recipe takes without using fertilizers
-- `outputs`: A list of outputs [Each contains an `output` and a `percentages` element]
-  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element]
-  - `percentages`: An array of double values. More than 4 values can be used but excess items will vanish. If a percentage of 100% is used, it must be within the first 4 elements to guarantee that it won't vanish. Every element is independent from other elements and represents the change to add 1 to the final output count. (e.g. The item count for the array `[0.75, 0.25]` would be at least 0 and at most 2. There is a 75% chance the first element would add 1 to the final output count and there is a 25% chance the second element would add 1 to the final output count. The general odds would be the following (count is 0: 18.75%, count is 1: 62.5%, count is 2: 18.75%)) (Another example: `[1, 0.33, 0.33]` -> (count is 0: 0%, count is 1: 44.89%, count is 2: 44.22%, count is 3: 10.89%))
+- `outputs`: A list of outputs [Each contains an `output` and a `percentages` element]. More than 4 values can be used but excess items will vanish.
+  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+  - `percentages`: An array of double values. If a percentage of 100% is used, it must be within the first 4 elements to guarantee that it won't vanish. Every element is independent from other elements and represents the change to add 1 to the final output count. (e.g. The item count for the array `[0.75, 0.25]` would be at least 0 and at most 2. There is a 75% chance the first element would add 1 to the final output count and there is a 25% chance the second element would add 1 to the final output count. The general odds would be the following (count is 0: 18.75%, count is 1: 62.5%, count is 2: 18.75%)) (Another example: `[1, 0.33, 0.33]` -> (count is 0: 0%, count is 1: 44.89%, count is 2: 44.22%, count is 3: 10.89%))
 
 ### Plant Growth Chamber - Fertilizer [v1.6.0 and newer]
 Example Bone Meal fertilizer:
@@ -204,6 +204,85 @@ Explanation:
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `speedMultiplier`: A double value by which the `ticks` value from `Plant Growth Chamber` recipes is divided.
 - `energyConsumptionMultiplier`: A double value by which the energy consumption per tick value of the `Plant Growth Chamber` is multiplied.
+
+## Heat Generator [v2.0.0 and newer]
+Example for generating energy from flowing lava:
+```json
+{
+  "type": "energizedpower:heat_generator",
+  "input": "minecraft:flowing_lava",
+  "energy": 15
+}
+```
+
+Explanation:
+- `type`: Must be set to `energizedpower:heat_generator`
+- `input`: Must be a single fluid id or a list of fluid ids (Flowing fluids are allowed too)
+- `energy`: The amount of energy produced per block face per tick
+
+## Thermal Generator [v2.0.0 and newer]
+Example for generating energy from lava:
+```json
+{
+  "type": "energizedpower:thermal_generator",
+  "input": "minecraft:lava",
+  "energy": 20000
+}
+```
+
+Explanation:
+- `type`: Must be set to `energizedpower:thermal_generator`
+- `input`: Must be a single fluid id or a list of fluid ids (Flowing fluids are allowed too)
+- `energy`: The amount of energy generated from 1000 mB (milli Buckets) of the input fluid(s)
+
+## Pulverizer [v2.0.0 and newer]
+Example 1 for pulverizing Gold ores to get Gold Dust:
+```json
+{
+  "type": "energizedpower:pulverizer",
+  "ingredient": {
+    "tag": "minecraft:gold_ores"
+  },
+  "output": {
+    "output": {
+      "item": "energizedpower:gold_dust"
+    },
+    "percentages": [ 1.0, 1.0, 0.25 ]
+  }
+}
+```
+
+Example 2 for pulverizing Copper ores to get Copper Dust and Gold Dust:
+```json
+{
+  "type": "energizedpower:pulverizer",
+  "ingredient": {
+    "tag": "minecraft:copper_ores"
+  },
+  "output": {
+    "output": {
+      "item": "energizedpower:copper_dust"
+    },
+    "percentages": [ 1.0, 1.0, 1.0, 1.0, 0.5, 0.5 ]
+  },
+  "secondaryOutput": {
+    "output": {
+      "item": "energizedpower:gold_dust"
+    },
+    "percentages": [ 0.1 ]
+  }
+}
+```
+
+Explanation:
+- `type`: Must be set to `energizedpower:pulverizer`
+- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+- `output`: Must contain an item and a list of percentages
+  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+  - `percentages`: An array of double values. At least one percentage must be 100%. See the explanation of the Plant Growth Chamber recipe for detailed explanation.
+- `secondaryOutput`: Must contain an item and a list of percentages [OPTIONAL]
+  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+  - `percentages`: An array of double values. May or may not contain a percentage of 100%. See the explanation of the Plant Growth Chamber recipe for detailed explanation.
 
 # Energized Power Book
 Folder: `assets/<name>/book_pages/chapters/<####_chapter_id>/<####_sub_chapter_id>/.../<####_page_id>.json`<br>
