@@ -9,6 +9,15 @@ Everything including recipes, the energized power book, and other values (energy
 Recipes can be added via configuration files like any other recipe.<br>
 Folder: `data/<name>/recipes/<folder_1>/<folder_2>/.../<recipe_id>.json`
 
+## General
+
+### Percentages value
+`percentages` is an array of double element which determines the output amount odds of an accompanying `output` item stack element. Every element is independent from other elements and represents the chance to add 1 to the final output count.
+
+Examples:
+- The item count for the array `[0.75, 0.25]` would be at least 0 and at most 2. There is a 75% chance the first element would add 1 to the final output count and there is a 25% chance the second element would add 1 to the final output count. The general odds would be the following (count is 0: 18.75%, count is 1: 62.5%, count is 2: 18.75%)
+- `[1, 0.33, 0.33]` -> (count is 0: 0%, count is 1: 44.89%, count is 2: 44.22%, count is 3: 10.89%)
+
 ## Charger
 Example for charging Copper Ingots to get Energized Copper Ingots:
 ```json
@@ -187,7 +196,7 @@ Explanation:
 - `ticks`: The amount of ticks the recipe takes without using fertilizers
 - `outputs`: A list of outputs [Each contains an `output` and a `percentages` element]. More than 4 values can be used but excess items will vanish.
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
-  - `percentages`: An array of double values. If a percentage of 100% is used, it must be within the first 4 `outputs` elements to guarantee that it won't vanish. Every element is independent from other elements and represents the chance to add 1 to the final output count. (e.g. The item count for the array `[0.75, 0.25]` would be at least 0 and at most 2. There is a 75% chance the first element would add 1 to the final output count and there is a 25% chance the second element would add 1 to the final output count. The general odds would be the following (count is 0: 18.75%, count is 1: 62.5%, count is 2: 18.75%)) (Another example: `[1, 0.33, 0.33]` -> (count is 0: 0%, count is 1: 44.89%, count is 2: 44.22%, count is 3: 10.89%))
+  - `percentages`: An array of double values. If a percentage of 100% is used, it must be within the first 4 `outputs` elements to guarantee that it won't vanish. For details see: [percentages-value](#percentages-value).
 
 ### Plant Growth Chamber - Fertilizer [v1.6.0 and newer]
 Example Bone Meal fertilizer:
@@ -282,10 +291,10 @@ Explanation:
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `output`: Must contain an item and a list of percentages
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
-  - `percentages`: An array of double values. At least one percentage must be 100%. See the explanation of the Plant Growth Chamber recipe for details.
+  - `percentages`: An array of double values. At least one percentage must be 100%. For details see: [percentages-value](#percentages-value).
 - `secondaryOutput`: Must contain an item and a list of percentages [OPTIONAL]
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
-  - `percentages`: An array of double values. May or may not contain a percentage of 100%. See the explanation of the Plant Growth Chamber recipe for details.
+  - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
 
 # Energized Power Book
 Folder: `assets/<name>/book_pages/chapters/<####_chapter_id>/<####_sub_chapter_id>/.../<####_page_id>.json`<br>
