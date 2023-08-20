@@ -4,7 +4,7 @@ You should start by mining lots of nether quartz. Than you can smelt it to get s
 ## Machines
 - Sawmill: Used for cutting wooden stuff
 - Crusher: Used to crush blocks (e.g. Stone -> Cobblestone, Cobblestone -> Gravel, Gravel -> Sand, ...)
-- Pulverizer [v2.0.0 and newer]: Use to get dust from ore blocks which can be smelted back to ingots (It will get more resources from ore blocks (e.g. It can produce up to 3 diamonds from a single Diamond Ore block))
+- Pulverizer [v2.0.0 and newer]: Used to get more resources from ore blocks. For Copper, Iron, and Gold dusts will be produced which can be smelted back to ingots (It will get more resources from ore blocks (e.g. It can produce up to 3 diamonds from a single Diamond Ore block))
 
 WIP
 
