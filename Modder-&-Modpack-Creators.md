@@ -282,10 +282,10 @@ Explanation:
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `output`: Must contain an item and a list of percentages
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
-  - `percentages`: An array of double values. At least one percentage must be 100%. See the explanation of the Plant Growth Chamber recipe for detailed explanation.
+  - `percentages`: An array of double values. At least one percentage must be 100%. See the explanation of the Plant Growth Chamber recipe for details.
 - `secondaryOutput`: Must contain an item and a list of percentages [OPTIONAL]
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
-  - `percentages`: An array of double values. May or may not contain a percentage of 100%. See the explanation of the Plant Growth Chamber recipe for detailed explanation.
+  - `percentages`: An array of double values. May or may not contain a percentage of 100%. See the explanation of the Plant Growth Chamber recipe for details.
 
 # Energized Power Book
 Folder: `assets/<name>/book_pages/chapters/<####_chapter_id>/<####_sub_chapter_id>/.../<####_page_id>.json`<br>
