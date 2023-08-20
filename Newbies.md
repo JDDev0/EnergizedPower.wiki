@@ -5,4 +5,7 @@ You should start by mining lots of nether quartz. Than you can smelt it to get s
 - Sawmill: Used for cutting wooden stuff
 - Crusher: Used to crush blocks (e.g. Stone -> Cobblestone, Cobblestone -> Gravel, Gravel -> Sand, ...)
 
+## Configurations
+- All configuration files are located in the `energizedpower` directory inside the `config` directory of the game instance.
+
 WIP
