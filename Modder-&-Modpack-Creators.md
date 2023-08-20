@@ -2,7 +2,7 @@ If you are creating mods and want to interact with Energized Power, this page is
 
 Everything including recipes, the energized power book, and other values (energy transfer rates, capacity, consumption and production rates/multipliers, recipe duration, or recipe duration multiplier) can be configured.
 
-# Configurations
+# Configurations [v2.0.0 and newer]
 - All configuration files are located in the `energizedpower` directory inside the `config` directory of the game instance.
 
 # Recipes
