@@ -336,7 +336,7 @@ Example for pressing Copper Plates into Copper Wires:
 Explanation:
 - `type`: Must be set to `energizedpower:metal_press`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `pressMold`: The Press Mold item stack (Must be in the `energizedpower:metal_press/press_molds` tag) (Will not be consumed by recipe; Count must always be 1)
+- `pressMold`: The Press Mold item stack (Must be in the `energizedpower:metal_press/press_molds` tag) (Will not be consumed by the recipe; Count must always be 1)
 - `output`: The output item stack (Min count: 1, max count: 64)
 
 ### Metal Press with more than one count of the ingredient [v2.2.0 and newer]
@@ -363,7 +363,7 @@ Explanation:
 - `type`: Must be set to `energizedpower:metal_press`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `inputCount`: The count of the ingredient (Min count: 1, max count: 64)
-- `pressMold`: The Press Mold item stack (Must be in the `energizedpower:metal_press/press_molds` tag) (Will not be consumed by recipe; Count must always be 1)
+- `pressMold`: The Press Mold item stack (Must be in the `energizedpower:metal_press/press_molds` tag) (Will not be consumed by the recipe; Count must always be 1)
 - `output`: The output item stack (Min count: 1, max count: 64)
 
 # Energized Power Book
