@@ -297,7 +297,7 @@ Explanation:
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
 
 ## Press Mold Maker [v2.2.0 and newer]
-Example for creating a Raw Gear Press Mold.
+Example for creating a Raw Gear Press Mold:
 ```json
 {
   "type": "energizedpower:press_mold_maker",
@@ -311,6 +311,59 @@ Example for creating a Raw Gear Press Mold.
 Explanation:
 - `type`: Must be set to `energizedpower:press_mold_maker`
 - `clayCount`: The amount of Clay Balls required to craft the Raw Press Mold (Min count: 1, max count: 64)
+- `output`: The output item stack (Min count: 1, max count: 64)
+
+## Metal Press [v2.2.0 and newer]
+Example for pressing Copper Plates into Copper Wires:
+```json
+{
+  "type": "energizedpower:metal_press",
+  "ingredient": [
+    {
+      "tag": "forge:plates/copper"
+    }
+  ],
+  "pressMold": {
+    "item": "energizedpower:wire_press_mold"
+  },
+  "output": {
+    "item": "energizedpower:copper_wire",
+    "count": 3
+  }
+}
+```
+
+Explanation:
+- `type`: Must be set to `energizedpower:metal_press`
+- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+- `pressMold`: The Press Mold item stack (Will not be consumed by recipe; Count must always be 1)
+- `output`: The output item stack (Min count: 1, max count: 64)
+
+### Metal Press with more than one count of the ingredient [v2.2.0 and newer]
+Example for pressing Iron Plates into Iron Gear:
+```json
+{
+  "type": "energizedpower:metal_press",
+  "ingredient": [
+    {
+      "tag": "forge:plates/iron"
+    }
+  ],
+  "inputCount": 2,
+  "pressMold": {
+    "item": "energizedpower:gear_press_mold"
+  },
+  "output": {
+    "item": "energizedpower:iron_gear"
+  }
+}
+```
+
+Explanation:
+- `type`: Must be set to `energizedpower:metal_press`
+- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+- `inputCount`: The count of the ingredient (Min count: 1, max count: 64)
+- `pressMold`: The Press Mold item stack (Will not be consumed by recipe; Count must always be 1)
 - `output`: The output item stack (Min count: 1, max count: 64)
 
 # Energized Power Book
