@@ -296,6 +296,23 @@ Explanation:
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
 
+## Press Mold Maker [v2.2.0 and newer]
+Example for creating a Raw Gear Press Mold.
+```json
+{
+  "type": "energizedpower:press_mold_maker",
+  "clayCount": 4,
+  "output": {
+    "item": "energizedpower:raw_gear_press_mold"
+  }
+}
+```
+
+Explanation:
+- `type`: Must be set to `energizedpower:press_mold_maker`
+- `clayCount`: The amount of Clay Balls required to craft the Raw Press Mold (Min count: 1, max count: 64)
+- `output`: The output item stack (Min count: 1, max count: 64)
+
 # Energized Power Book
 Folder: `assets/<name>/book_pages/chapters/<####_chapter_id>/<####_sub_chapter_id>/.../<####_page_id>.json`<br>
 - `####`: Number for sorting chapters and pages (Last digit should be 0 to allow for insertion of up to 9 chapters/pages between 2 chapters/pages)
