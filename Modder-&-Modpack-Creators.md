@@ -450,7 +450,7 @@ Example 2 for assembling Crystal Matrices:
 ```
 Explanation:
 - `type`: Must be set to `energizedpower:assembling_machine`
-- `inputs`: A list of inputs [Each contains an `input` element and an optional `count` element] (There must be at least one and at most 4 inputs)
+- `inputs`: A list of inputs [Each contains an `input` element and an optional `count` element] (There can be multiple entries with the same or overlapping ingredients) (There must be at least one and at most 4 inputs)
   - `input`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
   - `count`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
 - `output`: The output item stack (Min count: 1, max count: 64)
