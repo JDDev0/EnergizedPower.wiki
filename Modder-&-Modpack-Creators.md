@@ -366,6 +366,24 @@ Explanation:
 - `pressMold`: The Press Mold item stack (Must be in the `energizedpower:metal_press/press_molds` tag) (Will not be consumed by the recipe; Count must always be 1)
 - `output`: The output item stack (Min count: 1, max count: 64)
 
+## Stone Solidifier [v2.5.0 and newer]
+Example for creating Cobblestones:
+```json
+{
+  "type": "energizedpower:stone_solidifier",
+  "waterAmount": 50,
+  "lavaAmount": 50,
+  "output": {
+    "item": "minecraft:cobblestone"
+  }
+}
+```
+Explanation:
+- `type`: Must be set to `energizedpower:stone_solidifier`
+- `waterAmount`: The amount in mB (milli Buckets) of Water consumed by the recipe
+- `lavaAmount`: The amount in mB (milli Buckets) of Lava consumed by the recipe
+- `output`: The output item stack (Min count: 1, max count: 64)
+
 # Energized Power Book
 Folder: `assets/<name>/book_pages/chapters/<####_chapter_id>/<####_sub_chapter_id>/.../<####_page_id>.json`<br>
 - `####`: Number for sorting chapters and pages (Last digit should be 0 to allow for insertion of up to 9 chapters/pages between 2 chapters/pages)
