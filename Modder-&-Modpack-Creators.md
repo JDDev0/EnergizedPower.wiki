@@ -450,10 +450,53 @@ Example 2 for assembling Crystal Matrices:
 ```
 Explanation:
 - `type`: Must be set to `energizedpower:assembling_machine`
-- `inputs`: A list of inputs [Each contains an `input` element and an optional `count` element] (There can be multiple entries with the same or overlapping ingredients) (There must be at least one and at most 4 inputs)
+- `inputs`: A list of inputs [Each contains an `input` element and an optional `count` element] (There can be multiple entries with the same or overlapping ingredients) (There must be at least one and at most four inputs)
   - `input`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
   - `count`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
 - `output`: The output item stack (Min count: 1, max count: 64)
+
+## Crystal Growth Chamber [v2.5.0 and newer]
+Example 1 for growing Amethyst Shards:
+```json
+{
+  "type": "energizedpower:crystal_growth_chamber",
+  "ingredient": {
+    "tag": "forge:gems/amethyst"
+  },
+  "ticks": 16000,
+  "output": {
+    "output": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "percentages": [1.0, 1.0, 0.67, 0.5, 0.25, 0.125]
+  }
+}
+```
+Example 2 for growing Budding Amethysts:
+```json
+{
+  "type": "energizedpower:crystal_growth_chamber",
+  "ingredient": {
+    "tag": "forge:storage_blocks/amethyst"
+  },
+  "inputCount": 4,
+  "ticks": 32000,
+  "output": {
+    "output": {
+      "item": "minecraft:budding_amethyst"
+    },
+    "percentages": [0.25]
+  }
+}
+```
+Explanation:
+- `type`: Must be set to `energizedpower:crystal_growth_chamber`
+- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+- `inputCount`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
+- `ticks`: The amount of ticks the recipe takes
+- `output`: A single object with `output` and `percentages` elements
+  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+  - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
 
 # Energized Power Book
 Folder: `assets/<name>/book_pages/chapters/<####_chapter_id>/<####_sub_chapter_id>/.../<####_page_id>.json`<br>
