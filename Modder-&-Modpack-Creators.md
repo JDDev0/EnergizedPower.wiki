@@ -380,8 +380,79 @@ Example for creating Cobblestones:
 ```
 Explanation:
 - `type`: Must be set to `energizedpower:stone_solidifier`
-- `waterAmount`: The amount in mB (milli Buckets) of Water consumed by the recipe
-- `lavaAmount`: The amount in mB (milli Buckets) of Lava consumed by the recipe
+- `waterAmount`: The amount in mB (milli Buckets) of Water consumed by the recipe (Min amount: 1 mB)
+- `lavaAmount`: The amount in mB (milli Buckets) of Lava consumed by the recipe (Min amount: 1 mB)
+- `output`: The output item stack (Min count: 1, max count: 64)
+
+## Assembling Machine [v2.5.0 and newer]
+Example 1 for assembling Processing Units:
+```json
+{
+  "type": "energizedpower:assembling_machine",
+  "inputs": [
+    {
+      "input": {
+        "item": "energizedpower:advanced_circuit"
+      },
+      "count": 4
+    },
+    {
+      "input": {
+        "tag": "forge:wires/energized_gold"
+      },
+      "count": 6
+    },
+    {
+      "input": {
+        "tag": "forge:silicon"
+      },
+      "count": 6
+    }
+  ],
+  "output": {
+    "item": "energizedpower:processing_unit"
+  }
+}
+```
+Example 2 for assembling Crystal Matrices:
+```json
+{
+  "type": "energizedpower:assembling_machine",
+  "inputs": [
+    {
+      "input": {
+        "tag": "forge:gems/amethyst"
+      },
+      "count": 6
+    },
+    {
+      "input": {
+        "tag": "forge:gems/diamond"
+      },
+      "count": 2
+    },
+    {
+      "input": {
+        "tag": "forge:gems/emerald"
+      },
+      "count": 2
+    },
+    {
+      "input": {
+        "tag": "forge:dusts/redstone"
+      }
+    }
+  ],
+  "output": {
+    "item": "energizedpower:crystal_matrix"
+  }
+}
+```
+Explanation:
+- `type`: Must be set to `energizedpower:assembling_machine`
+- `inputs`: A list of inputs [Each contains an `input` element and an optional `count` element] (There must be at least one and at most 4 inputs)
+  - `input`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+  - `count`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
 - `output`: The output item stack (Min count: 1, max count: 64)
 
 # Energized Power Book
