@@ -501,6 +501,36 @@ Explanation:
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
 
+## Filtration Plant [v2.8.0 and newer]
+Example for filtering Raw Copper from Dirty Water:
+```json
+{
+  "type": "energizedpower:filtration_plant",
+  "icon": "minecraft:raw_copper",
+  "output": {
+    "output": {
+      "item": "minecraft:cobblestone"
+    },
+    "percentages": [ 0.33 ]
+  },
+  "secondaryOutput": {
+    "output": {
+      "item": "minecraft:raw_copper"
+    },
+    "percentages": [ 0.05 ]
+  }
+}
+```
+
+Explanation:
+- `type`: Must be set to `energizedpower:filtration_plant`
+- `output`: Must contain an item and a list of percentages
+  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+  - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
+- `secondaryOutput`: Must contain an item and a list of percentages [OPTIONAL]
+  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+  - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
+
 # Energized Power Book
 Folder: `assets/<name>/book_pages/chapters/<####_chapter_id>/<####_sub_chapter_id>/.../<####_page_id>.json`<br>
 - `####`: Number for sorting chapters and pages (Last digit should be 0 to allow for insertion of up to 9 chapters/pages between 2 chapters/pages)
