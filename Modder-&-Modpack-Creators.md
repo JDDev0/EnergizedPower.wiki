@@ -524,6 +524,7 @@ Example for filtering Raw Copper from Dirty Water:
 
 Explanation:
 - `type`: Must be set to `energizedpower:filtration_plant`
+- `icon`: Must be an item id which will be displayed as an icon in the recipe selector in the Filtration Plant GUI
 - `output`: Must contain an item and a list of percentages
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
