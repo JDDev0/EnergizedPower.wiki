@@ -297,7 +297,7 @@ Explanation:
 - `secondaryOutput`: Must contain an item and a list of percentages [OPTIONAL]
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
-  - `percentagesAdvanced`: An array of double values which may or may not have the same count of elements as `percentages`. `percentagesAdvanced` will override `percentages` for the advanced version of the Pulverizer if `percentagesAdvanced` is present. At least one percentage must be 100%. For details see: [percentages-value](#percentages-value). [v2.8.0 and newer] [OPTIONAL]
+  - `percentagesAdvanced`: An array of double values which may or may not have the same count of elements as `percentages`. `percentagesAdvanced` will override `percentages` for the advanced version of the Pulverizer if `percentagesAdvanced` is present. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value). [v2.8.0 and newer] [OPTIONAL]
 
 ## Press Mold Maker [v2.2.0 and newer]
 Example for creating a Raw Gear Press Mold:
