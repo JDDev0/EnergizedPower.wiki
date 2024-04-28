@@ -27,7 +27,7 @@ Example for an item with custom data components:
 }
 ```
 Explanation:
-- `item`: The item id (May not be "air")
+- `item`: The item id (May not be `air`)
 - `count`: The count of the item (Default: 1) [OPTIONAL]
 - `components`: The data components of the item [OPTIONAL]
 
