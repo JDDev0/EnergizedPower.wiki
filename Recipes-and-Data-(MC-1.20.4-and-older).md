@@ -28,7 +28,7 @@ Example for an item with custom NBT data:
 }
 ```
 Explanation:
-- `item`: The item id (May not be "air")
+- `item`: The item id (May not be `air`)
 - `count`: The count of the item (Default: 1) [OPTIONAL]
 - `tag`: The NBT data of the item [OPTIONAL]
 
