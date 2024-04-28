@@ -7,8 +7,8 @@ Everything including recipes, the energized power book, and other values (energy
 
 # Recipes and Data
 Due to the massive changes in Vanilla 1.20.5, recipe and other datapack files have a different set of fields since MC 1.20.5:
-- See [Recipes and Data (MC 1.20.4 and older)](https://github.com/JDDev0/EnergizedPower/wiki/Newbies) for MC versions 1.20.4 and older
-- See [Recipes and Data (MC 1.20.5 and newer)](https://github.com/JDDev0/EnergizedPower/wiki/Newbies) for MC versions 1.20.5 and newer
+- See [Recipes and Data (MC 1.20.4 and older)](https://github.com/JDDev0/EnergizedPower/wiki/Recipes-and-Data-(MC-1.20.4-and-older)) for MC versions 1.20.4 and older
+- See [Recipes and Data (MC 1.20.5 and newer)](https://github.com/JDDev0/EnergizedPower/wiki/Recipes-and-Data-(MC-1.20.5-and-newer)) for MC versions 1.20.5 and newer
 
 # Energized Power Book
 Folder: `assets/<name>/book_pages/chapters/<####_chapter_id>/<####_sub_chapter_id>/.../<####_page_id>.json`<br>
