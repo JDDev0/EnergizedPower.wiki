@@ -14,6 +14,23 @@ Examples:
 - The item count for the array `[0.75, 0.25]` would be at least 0 and at most 2. There is a 75% chance the first element would add 1 to the final output count and there is a 25% chance the second element would add 1 to the final output count. The general odds would be the following (count is 0: 18.75%, count is 1: 62.5%, count is 2: 18.75%)
 - `[1, 0.33, 0.33]` -> (count is 0: 0%, count is 1: 44.89%, count is 2: 44.22%, count is 3: 10.89%)
 
+### Item Stack format
+Example for an item with custom data components:
+```json
+{
+  "item": "energizedpower:battery_1",
+  "count": 1,
+  "components": {
+    "item_name": "{\"text\": \"Test Battery\"}",
+    "energizedpower:energy": 32
+  }
+}
+```
+Explanation:
+- `item`: Must be the item id and may not be air
+- `count`: The count of the item (Default: 1) [OPTIONAL]
+- `components`: The data components of the item [OPTIONAL]
+
 ## Charger
 Example for charging Copper Ingots to get Energized Copper Ingots:
 ```json
