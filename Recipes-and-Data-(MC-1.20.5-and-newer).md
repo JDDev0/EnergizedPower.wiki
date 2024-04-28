@@ -54,6 +54,25 @@ Energized Power adds a few custom data component types.
 ## `energizedpower:inventory`
 
 - Description: A list of 0 or more item stacks which are currently stored in an item.
+- JSON representation:
+  - The size of the inventory is the length of the JSON list. Items are stored in order. An empty JSON object is used to represent empty slots`
+```json
+[
+  {
+    "id": "energizedpower:battery_6",
+    "count": 1
+  },
+  {
+  },
+  {
+    "id": "energizedpower:battery_7",
+    "count": 1,
+    "components": {
+      "energizedpower:energy": 262144
+    }
+  }
+]
+```
 - Usage: Items with inventories (Like the Inventory Charger)
 
 ## `energizedpower:current_face`
