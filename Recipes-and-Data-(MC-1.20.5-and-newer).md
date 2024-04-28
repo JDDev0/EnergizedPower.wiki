@@ -9,6 +9,26 @@ Energized Power adds a few custom data component types.
 - Description: A non negative integer (On Forge/NeoForge) or a non negative long (On Fabric) which stores how much energy is stored in an item.
 - Usage: Batteries, Inventory Generators, Tools which require energy (Like Energy Analyzer and Fluid Analyzer)
 
+## `energizedpower:active`
+
+- Description: A bool which stores if an item is currently activated.
+- Usage: Inventory Generators, Tools
+
+## `energizedpower:working`
+
+- Description: A bool which stores if an item is currently working.
+- Usage: Inventory Generators, Tools
+
+## `energizedpower:progress`
+
+- Description: A non negative integer which stores the current progress of an operation.
+- Usage: Inventory Generators, Tools
+
+## `energizedpower:max_progress`
+
+- Description: A non negative integer which stores the maximal progress of an operation (If `progress` reaches `max_progress` the operation is finished).
+- Usage: Inventory Generators, Tools
+
 # Recipes
 Recipes can be added via configuration files like any other recipe.<br>
 Folder: `data/<name>/recipes/<folder_1>/<folder_2>/.../<recipe_id>.json`
