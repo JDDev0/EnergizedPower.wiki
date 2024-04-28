@@ -7,7 +7,7 @@ Energized Power adds a few custom data component types.
 ## `energizedpower:energy`
 
 - Description: A non negative integer (On Forge/NeoForge) or a non negative long (On Fabric) which stores how much energy is stored in an item.
-- Usage: Batteries, Inventory Generators, Tools which require energy (Like Energy Analyzer and Fluid Analyzer)
+- Usage: Batteries, Inventory Generators, Tools
 
 ## `energizedpower:active`
 
@@ -28,6 +28,44 @@ Energized Power adds a few custom data component types.
 
 - Description: A non negative integer which stores the maximal progress of an operation (If `progress` reaches `max_progress` the operation is finished).
 - Usage: Inventory Generators, Tools
+
+## `energizedpower:energy_production_left`
+
+- Description: A non negative integer (On Forge/NeoForge) or a non negative long (On Fabric) which stores how much energy is still being produced.
+- Usage: Inventory Generators
+
+## `energizedpower:current_item`
+
+- Description: An item stack which is currently being processed, used, or selected.
+- Usage: Inventory Generators, Tools
+
+## `energizedpower:inventory`
+
+- Description: A list of 0 or more item stacks which are currently stored in an item.
+- Usage: Items with inventories (Like the Inventory Charger)
+
+## `energizedpower:current_face`
+
+- Description: The current face (Direction) of a block which is selected.
+- Usage: Tools (Like the Wrench)
+
+## `energizedpower:action_cooldown`
+
+- Description: A non-negative integer which blocks an action until the data component is no longer present or reaches 0.
+- Usage: Tools (Like the Wrench)
+
+## `energizedpower:dimensional_position`
+
+- Description: An block position (Integers x, y, and z) in a dimension (Identifier `namespace:id`):
+```json
+{
+  "x": 10,
+  "y": 90,
+  "z": -42,
+  "dimensionId": "minecraft:the_nether"
+}
+```
+- Usage: Teleporter Matrix
 
 # Recipes
 Recipes can be added via configuration files like any other recipe.<br>
