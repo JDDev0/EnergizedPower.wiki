@@ -37,6 +37,18 @@ Energized Power adds a few custom data component types.
 ## `energizedpower:current_item`
 
 - Description: An item stack which is currently being processed, used, or selected.
+- JSON representation:
+```json
+{
+  "currentItem": {
+    "id": "minecraft:coal",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "\"Super Coal\""
+    }
+  }
+}
+```
 - Usage: Inventory Generators, Tools
 
 ## `energizedpower:inventory`
@@ -56,7 +68,8 @@ Energized Power adds a few custom data component types.
 
 ## `energizedpower:dimensional_position`
 
-- Description: An block position (Integers x, y, and z) in a dimension (Identifier `namespace:id`):
+- Description: An block position (Integers x, y, and z) in a dimension (Identifier `namespace:id`).
+- JSON representation:
 ```json
 {
   "x": 10,
