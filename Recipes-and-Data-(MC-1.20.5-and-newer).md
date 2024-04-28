@@ -1,3 +1,6 @@
+Due to the massive changes in Vanilla 1.20.5, recipe and other datapack files have a different set of fields since MC 1.20.5:
+This is the page version for MC 1.20.5 and newer.
+
 # Recipes
 Recipes can be added via configuration files like any other recipe.<br>
 Folder: `data/<name>/recipes/<folder_1>/<folder_2>/.../<recipe_id>.json`
