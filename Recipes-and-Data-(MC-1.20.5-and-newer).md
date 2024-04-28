@@ -4,7 +4,7 @@ This is the page version for MC 1.20.5 and newer.
 # Data Component Types
 Energized Power adds a few custom data component types.
 
-## `energy`
+## `energizedpower:energy`
 
 - Description: A non negative integer (On Forge/NeoForge) or a non negative long (On Fabric) which stores how much energy is stored in an item.
 - Usage: Batteries, Inventory Generators, Tools which require energy (Like Energy Analyzer and Fluid Analyzer)
