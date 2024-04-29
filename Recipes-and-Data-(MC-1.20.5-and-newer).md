@@ -87,7 +87,7 @@ Energized Power adds a few custom data component types.
 
 ## `energizedpower:dimensional_position`
 
-- Description: An block position (Integers x, y, and z) in a dimension (Identifier `namespace:id`).
+- Description: An block position (Integers `x`, `y`, and `z`) in a dimension (Identifier (Format: `namespace:id`) `dimensionId`).
 - JSON representation:
 ```json
 {
