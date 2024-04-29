@@ -208,7 +208,7 @@ Example for sawing Oak Logs to get Oak Planks:
 - `output`: The output item stack (Min count: 1, max count: 64)
 - `sawdustAmount`: The amount of sawdust produced by the recipe (Will be put in the sawdust output slot) (Min count: 0, max count: 64) (If the count is set to 0, the sawdust output slot won't be used by the recipe)
 
-### Sawmill with other secondary output item [v1.4.4 and newer]
+### Sawmill with other secondary output item
 Example for sawing Jukebox to get Oak Planks:
 ```json
 {
@@ -231,7 +231,7 @@ Example for sawing Jukebox to get Oak Planks:
 - `output`: The output item stack (Min count: 1, max count: 64)
 - `secondaryOutput`: The secondary output item stack (Min count: 0, max count: 64), If the count is set to 0, no secondary output will be produced.
 
-## Compressor [v1.5.0 and newer]
+## Compressor
 Example for compressing Copper Ingots to get Copper Plates:
 ```json
 {
@@ -250,7 +250,7 @@ Explanation:
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `output`: The output item stack (Min count: 1, max count: 64)
 
-## Plant Growth Chamber [v1.6.0 and newer]
+## Plant Growth Chamber
 Example 1 for growing Beetroot Seeds to get Beetroots:
 ```json
 {
@@ -309,7 +309,7 @@ Explanation:
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. If a percentage of 100% is used, it must be within the first 4 `outputs` elements to guarantee that it won't vanish. For details see: [percentages-value](#percentages-value).
 
-### Plant Growth Chamber - Fertilizer [v1.6.0 and newer]
+### Plant Growth Chamber - Fertilizer
 Example Bone Meal fertilizer:
 ```json
 {
@@ -328,7 +328,7 @@ Explanation:
 - `speedMultiplier`: A double value by which the `ticks` value from `Plant Growth Chamber` recipes is divided.
 - `energyConsumptionMultiplier`: A double value by which the energy consumption per tick value of the `Plant Growth Chamber` is multiplied.
 
-## Heat Generator [v2.0.0 and newer]
+## Heat Generator
 Example for generating energy from flowing lava:
 ```json
 {
@@ -343,7 +343,7 @@ Explanation:
 - `input`: Must be a single fluid id or a list of fluid ids (Flowing fluids are allowed too)
 - `energy`: The amount of energy produced per block face per tick
 
-## Thermal Generator [v2.0.0 and newer]
+## Thermal Generator
 Example for generating energy from lava:
 ```json
 {
@@ -358,7 +358,7 @@ Explanation:
 - `input`: Must be a single fluid id or a list of fluid ids (Flowing fluids are allowed too)
 - `energy`: The amount of energy generated from 1000 mB (milli Buckets) of the input fluid(s)
 
-## Pulverizer [v2.0.0 and newer]
+## Pulverizer
 Example 1 for pulverizing Gold ores to get Gold Dust:
 ```json
 {
@@ -404,13 +404,13 @@ Explanation:
 - `output`: Must contain an item and a list of percentages
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. At least one percentage must be 100%. For details see: [percentages-value](#percentages-value).
-  - `percentagesAdvanced`: An array of double values which may or may not have the same count of elements as `percentages`. `percentagesAdvanced` will override `percentages` for the advanced version of the Pulverizer if `percentagesAdvanced` is present. At least one percentage must be 100%. For details see: [percentages-value](#percentages-value). [v2.8.0 and newer] [OPTIONAL]
+  - `percentagesAdvanced`: An array of double values which may or may not have the same count of elements as `percentages`. `percentagesAdvanced` will override `percentages` for the advanced version of the Pulverizer if `percentagesAdvanced` is present. At least one percentage must be 100%. For details see: [percentages-value](#percentages-value). [OPTIONAL]
 - `secondaryOutput`: Must contain an item and a list of percentages [OPTIONAL]
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
-  - `percentagesAdvanced`: An array of double values which may or may not have the same count of elements as `percentages`. `percentagesAdvanced` will override `percentages` for the advanced version of the Pulverizer if `percentagesAdvanced` is present. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value). [v2.8.0 and newer] [OPTIONAL]
+  - `percentagesAdvanced`: An array of double values which may or may not have the same count of elements as `percentages`. `percentagesAdvanced` will override `percentages` for the advanced version of the Pulverizer if `percentagesAdvanced` is present. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value). [OPTIONAL]
 
-## Press Mold Maker [v2.2.0 and newer]
+## Press Mold Maker
 Example for creating a Raw Gear Press Mold:
 ```json
 {
@@ -427,7 +427,7 @@ Explanation:
 - `clayCount`: The amount of Clay Balls required to craft the Raw Press Mold (Min count: 1, max count: 64)
 - `output`: The output item stack (Should be in the `energizedpower:metal_press/raw_press_molds` tag and should have a smelting recipe for the non-raw version of the Press Mold (This should be in the `energizedpower:metal_press/press_molds` tag) which can be used in the Metal Press) (Min count: 1, max count: 64)
 
-## Metal Press [v2.2.0 and newer]
+## Metal Press
 Example for pressing Copper Plates into Copper Wires:
 ```json
 {
@@ -453,7 +453,7 @@ Explanation:
 - `pressMold`: The Press Mold item stack (Must be in the `energizedpower:metal_press/press_molds` tag) (Will not be consumed by the recipe; Count must always be 1)
 - `output`: The output item stack (Min count: 1, max count: 64)
 
-### Metal Press with more than one count of the ingredient [v2.2.0 and newer]
+### Metal Press with more than one count of the ingredient
 Example for pressing Iron Plates into Iron Gear:
 ```json
 {
@@ -480,7 +480,7 @@ Explanation:
 - `pressMold`: The Press Mold item stack (Must be in the `energizedpower:metal_press/press_molds` tag) (Will not be consumed by the recipe; Count must always be 1)
 - `output`: The output item stack (Min count: 1, max count: 64)
 
-## Stone Solidifier [v2.5.0 and newer]
+## Stone Solidifier
 Example for creating Cobblestones:
 ```json
 {
@@ -498,7 +498,7 @@ Explanation:
 - `lavaAmount`: The amount in mB (milli Buckets) of Lava consumed by the recipe (Min amount: 1 mB)
 - `output`: The output item stack (Min count: 1, max count: 64)
 
-## Assembling Machine [v2.5.0 and newer]
+## Assembling Machine
 Example 1 for assembling Processing Units:
 ```json
 {
@@ -569,7 +569,7 @@ Explanation:
   - `count`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
 - `output`: The output item stack (Min count: 1, max count: 64)
 
-## Crystal Growth Chamber [v2.5.0 and newer]
+## Crystal Growth Chamber
 Example 1 for growing Amethyst Shards:
 ```json
 {
@@ -612,7 +612,7 @@ Explanation:
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
 
-## Filtration Plant [v2.8.0 and newer]
+## Filtration Plant
 Example for filtering Raw Copper from Dirty Water:
 ```json
 {
