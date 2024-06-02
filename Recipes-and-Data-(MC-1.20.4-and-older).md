@@ -43,7 +43,7 @@ Example for 1 Bucket of Water:
 Explanation:
 - `FluidName`: The fluid id (May not be `empty`)
 - `Amount`: The amount of the fluid in milli Buckets (Value must be > 0)
-- `LeftoverDropletsAmount`: The amount of droplets (1 droplet = 81 mB (milli Buckets)) which would be the fractional part of the milli Buckets conversion (Value must be > 0 and < 81) [FABRIC only] [OPTIONAL]
+- `LeftoverDropletsAmount`: The amount of droplets (1 droplet = 81 mB (milli Buckets)) which would be the fractional part of the milli Buckets conversion (Value must be > 0 and < 81) [Fabric only] [OPTIONAL]
 - `Tag`: The NBT data of the fluid [OPTIONAL]
 
 ## Charger
@@ -559,3 +559,48 @@ Explanation:
 - `secondaryOutput`: Must contain an item and a list of percentages [OPTIONAL]
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
+
+
+## Fluid Transposer [v2.11.0 and newer]
+Example 1 for emptying Water from Wet Sponges:
+```json
+{
+  "type": "energizedpower:fluid_transposer",
+  "mode": "EMPTYING",
+  "ingredient": {
+    "item": "minecraft:wet_sponge"
+  },
+  "output": {
+    "item": "minecraft:sponge"
+  },
+  "fluid": {
+    "FluidName": "minecraft:water",
+    "Amount": 1000
+  }
+}
+```
+
+Example 2 for filling Sponges with Water:
+```json
+{
+  "type": "energizedpower:fluid_transposer",
+  "mode": "FILLING",
+  "ingredient": {
+    "item": "minecraft:sponge"
+  },
+  "output": {
+    "item": "minecraft:wet_sponge"
+  },
+  "fluid": {
+    "FluidName": "minecraft:water",
+    "Amount": 1000
+  }
+}
+```
+
+Explanation:
+- `type`: Must be set to `energizedpower:fluid_transposer`
+- `mode`: Must be `EMPTYING` for the emptying mode (Item -> Item + Fluid) and `FILLING` for the filling mode (Item + Fluid -> Item)
+- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+- `output`: The output item stack (Min count: 1, max count: 64)
+- `fluid`: The fluid stack (output for emptying mode and input for filling mode)
