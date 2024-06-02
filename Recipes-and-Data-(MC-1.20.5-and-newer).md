@@ -129,6 +129,20 @@ Explanation:
 - `count`: The count of the item (Default: 1) [OPTIONAL]
 - `components`: The data components of the item [OPTIONAL]
 
+### Fluid Stack format
+Example for 1 Bucket of Water:
+```json
+{
+  "id": "minecraft:water",
+  "amount": 1000
+}
+```
+Explanation:
+- `id`: The fluid id (May not be `empty`)
+- `amount`: The amount of the fluid in milli Buckets (Value must be > 0)
+- `leftoverDropletsAmount`: The amount of droplets (1 droplet = 81 mB (milli Buckets)) which would be the fractional part of the milli Buckets conversion (Value must be > 0 and < 81) [FABRIC only] [OPTIONAL]
+- `components`: The data components of the fluid [OPTIONAL]
+
 ## Charger
 Example for charging Copper Ingots to get Energized Copper Ingots:
 ```json
