@@ -560,7 +560,6 @@ Explanation:
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
 
-
 ## Fluid Transposer [v2.11.0 and newer]
 Example 1 for emptying Water from Wet Sponges:
 ```json
