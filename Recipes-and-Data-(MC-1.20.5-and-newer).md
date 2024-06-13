@@ -102,7 +102,7 @@ Energized Power adds a few custom data component types.
 # Recipes
 Recipes can be added via configuration files like any other recipe.<br>
 Folder (1.20.6 and older): `data/<name>/recipes/<folder_1>/<folder_2>/.../<recipe_id>.json`<br>
-Folder (1.21 and newer): `data/<name>/recipes/<folder_1>/<folder_2>/.../<recipe_id>.json`
+Folder (1.21 and newer): `data/<name>/recipe/<folder_1>/<folder_2>/.../<recipe_id>.json`
 
 ## General
 
