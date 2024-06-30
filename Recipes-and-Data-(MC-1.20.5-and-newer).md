@@ -753,6 +753,7 @@ Explanation:
 - `inputs`: A list of inputs [Each contains an `input` element and an optional `count` element] (There can be multiple entries with the same or overlapping ingredients) (There must be at least one and at most four inputs)
   - `input`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
   - `count`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
+- `ticks`: The amount of ticks the recipe takes
 - `output`: The output item stack (Min count: 1, max count: 64)
 - `secondaryOutput`: Must contain an item and a list of percentages [OPTIONAL]
   - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
