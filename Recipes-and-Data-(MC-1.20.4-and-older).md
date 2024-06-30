@@ -633,7 +633,7 @@ Example for smelting Steel Ingots:
   "inputs": [
     {
       "input": {
-        "tag": "c:ingots/iron"
+        "tag": "forge:ingots/iron"
       }
     },
     {
