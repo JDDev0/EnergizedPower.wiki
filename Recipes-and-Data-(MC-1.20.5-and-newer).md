@@ -722,3 +722,38 @@ Explanation:
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `output`: The output item stack (Min count: 1, max count: 64)
 - `fluid`: The fluid stack (output for emptying mode and input for filling mode)
+
+## Alloy Furnace [v2.12.0 and newer]
+Example for smelting Steel Ingots:
+```json
+{
+  "type": "energizedpower:alloy_furnace",
+  "inputs": [
+    {
+      "input": {
+        "tag": "c:ingots/iron"
+      }
+    },
+    {
+      "input": {
+        "tag": "minecraft:coals"
+      },
+      "count": 3
+    }
+  ],
+  "ticks": 1000,
+  "output": {
+    "item": "energizedpower:steel_ingot"
+  }
+}
+```
+
+Explanation:
+- `type`: Must be set to `energizedpower:alloy_furnace`
+- `inputs`: A list of inputs [Each contains an `input` element and an optional `count` element] (There can be multiple entries with the same or overlapping ingredients) (There must be at least one and at most four inputs)
+  - `input`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+  - `count`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
+- `output`: The output item stack (Min count: 1, max count: 64)
+- `secondaryOutput`: Must contain an item and a list of percentages [OPTIONAL]
+  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+  - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
