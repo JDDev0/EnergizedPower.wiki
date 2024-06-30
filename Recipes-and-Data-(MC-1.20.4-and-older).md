@@ -167,6 +167,27 @@ Explanation:
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `output`: The output item stack (Min count: 1, max count: 64)
 
+### Compressor with more than one count of the ingredient [v2.12.0 and newer]
+Example for compressing Stone Pebbles to get Cobblestone:
+```json
+{
+  "type": "energizedpower:compressor",
+  "ingredient": {
+    "item": "energizedpower:stone_pebble"
+  },
+  "inputCount": 16,
+  "output": {
+    "item": "minecraft:cobblestone"
+  }
+}
+```
+
+Explanation:
+- `type`: Must be set to `energizedpower:compressor`
+- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+- `inputCount`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
+- `output`: The output item stack (Min count: 1, max count: 64)
+
 ## Plant Growth Chamber [v1.6.0 and newer]
 Example 1 for growing Beetroot Seeds to get Beetroots:
 ```json
