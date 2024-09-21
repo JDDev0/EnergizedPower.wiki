@@ -15,6 +15,26 @@ Examples:
 - `[1, 0.33, 0.33]` -> (count is 0: 0%, count is 1: 44.89%, count is 2: 44.22%, count is 3: 10.89%)
 
 ### Item Stack format
+
+#### Item Stack format (Forge)
+Example for an item with custom NBT data:
+```json
+{
+  "item": "energizedpower:battery_1",
+  "count": 1,
+  "nbt": {
+    "display": {
+      "Name": "{\"text\": \"Test Battery\"}"
+    }
+  }
+}
+```
+Explanation:
+- `item`: The item id (May not be `air`)
+- `count`: The count of the item (Default: 1) [OPTIONAL]
+- `nbt`: The NBT data of the item [OPTIONAL]
+
+#### Item Stack format (Fabric)
 Example for an item with custom NBT data:
 ```json
 {
