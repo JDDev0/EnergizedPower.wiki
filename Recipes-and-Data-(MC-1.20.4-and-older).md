@@ -16,7 +16,7 @@ Examples:
 
 ### Item Stack format
 
-#### Item Stack format (Forge)
+#### Item Stack format (Forge/NeoForge)
 Example for an item with custom NBT data:
 ```json
 {
