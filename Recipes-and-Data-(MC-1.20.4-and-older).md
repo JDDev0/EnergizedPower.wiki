@@ -16,7 +16,7 @@ Examples:
 
 ### Item Stack format
 
-#### Item Stack format (Forge/NeoForge)
+#### Item Stack format (Forge/NeoForge [1.20.1 and older])
 Example for an item with custom NBT data:
 ```json
 {
@@ -34,7 +34,7 @@ Explanation:
 - `count`: The count of the item (Default: 1) [OPTIONAL]
 - `nbt`: The NBT data of the item [OPTIONAL]
 
-#### Item Stack format (Fabric)
+#### Item Stack format (Forge/NeoForge [1.20.2 and newer] and Fabric)
 Example for an item with custom NBT data:
 ```json
 {
