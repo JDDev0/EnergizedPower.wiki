@@ -141,7 +141,7 @@ Example for 1 Bucket of Water:
 Explanation:
 - `id`: The fluid id (May not be `empty`)
 - `amount`: The amount of the fluid in milli Buckets (Value must be > 0)
-- `leftoverDropletsAmount`: The amount of droplets (1 droplet = 81 mB (milli Buckets)) which would be the fractional part of the milli Buckets conversion (Value must be > 0 and < 81) [Fabric only] [OPTIONAL]
+- `leftoverDropletsAmount`: The amount of droplets (81 droplet = 1 mB (milli Buckets)) which would be the fractional part of the milli Buckets conversion (Value must be > 0 and < 81) [Fabric only] [OPTIONAL]
 - `components`: The data components of the fluid [OPTIONAL]
 
 ## Charger
