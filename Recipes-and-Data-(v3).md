@@ -101,13 +101,12 @@ Energized Power adds a few custom data component types.
 
 # Recipes
 Recipes can be added via configuration files like any other recipe.<br>
-Folder (MC 1.20.6 and older): `data/<name>/recipes/<folder_1>/<folder_2>/.../<recipe_id>.json`<br>
-Folder (MC 1.21 and newer): `data/<name>/recipe/<folder_1>/<folder_2>/.../<recipe_id>.json`
+Folder: `data/<name>/recipe/<folder_1>/<folder_2>/.../<recipe_id>.json`
 
 ## General
 
 ### Percentages value
-`percentages` is an array of double element which determines the output amount odds of an accompanying `output` item stack element. Every element is independent from other elements and represents the chance to add 1 to the final output count.
+`percentages` is an array of double element which determines the output amount odds of an accompanying `result` item stack element. Every element is independent from other elements and represents the chance to add 1 to the final output count.
 
 Examples:
 - The item count for the array `[0.75, 0.25]` would be at least 0 and at most 2. There is a 75% chance the first element would add 1 to the final output count and there is a 25% chance the second element would add 1 to the final output count. The general odds would be the following (count is 0: 18.75%, count is 1: 62.5%, count is 2: 18.75%)
@@ -117,7 +116,7 @@ Examples:
 Example for an item with custom data components:
 ```json
 {
-  "item": "energizedpower:battery_1",
+  "id": "energizedpower:battery_1",
   "count": 1,
   "components": {
     "item_name": "{\"text\": \"Test Battery\"}",
@@ -126,7 +125,7 @@ Example for an item with custom data components:
 }
 ```
 Explanation:
-- `item`: The item id (May not be `air`)
+- `id`: The item id (May not be `air`)
 - `count`: The count of the item (Default: 1) [OPTIONAL]
 - `components`: The data components of the item [OPTIONAL]
 
@@ -149,12 +148,10 @@ Example for charging Copper Ingots to get Energized Copper Ingots:
 ```json
 {
   "type": "energizedpower:charger",
-  "ingredient": {
-    "item": "minecraft:copper_ingot"
-  },
+  "ingredient": "#c:ingots/copper",
   "energy": 524288,
-  "output": {
-    "item": "energizedpower:energized_copper_ingot"
+  "result": {
+    "id": "energizedpower:energized_copper_ingot"
   }
 }
 ```
@@ -162,19 +159,17 @@ Explanation:
 - `type`: Must be set to `energizedpower:charger`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `energy`: The amount of energy in FE which is required to charge the ingredient
-- `output`: The output item stack (Count must be 1)
+- `result`: The output item stack (Count must be 1)
 
 ## Energizer
 Example for energizing Copper Ingots to get Energized Copper Ingots:
 ```json
 {
   "type": "energizedpower:energizer",
-  "ingredient": {
-    "item": "minecraft:copper_ingot"
-  },
+  "ingredient": "#c:ingots/copper",
   "energy": 8192,
-  "output": {
-    "item": "energizedpower:energized_copper_ingot"
+  "result": {
+    "id": "energizedpower:energized_copper_ingot"
   }
 }
 ```
@@ -182,18 +177,16 @@ Explanation:
 - `type`: Must be set to `energizedpower:energizer`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `energy`: The amount of energy in FE which is required to charge the ingredient
-- `output`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 64)
 
 ## Crusher
 Example for crushing Cobbelstone blocks to get Gravel:
 ```json
 {
   "type": "energizedpower:crusher",
-  "ingredient": {
-    "tag": "forge:cobblestone/normal"
-  },
-  "output": {
-    "item": "minecraft:gravel"
+  "ingredient": "#c:cobblestone/normal",
+  "result": {
+    "id": "minecraft:gravel"
   }
 }
 ```
@@ -201,18 +194,16 @@ Example for crushing Cobbelstone blocks to get Gravel:
 Explanation:
 - `type`: Must be set to `energizedpower:crusher`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `output`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 64)
 
 ## Sawmill
 Example for sawing Oak Logs to get Oak Planks:
 ```json
 {
   "type": "energizedpower:sawmill",
-  "ingredient": {
-    "tag": "minecraft:oak_logs"
-  },
-  "output": {
-    "item": "minecraft:oak_planks",
+  "ingredient": "#minecraft:oak_logs",
+  "result": {
+    "id": "minecraft:oak_planks",
     "count": 4
   },
   "sawdustAmount": 2
@@ -220,7 +211,7 @@ Example for sawing Oak Logs to get Oak Planks:
 ```
 - `type`: Must be set to `energizedpower:sawmill`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `output`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 64)
 - `sawdustAmount`: The amount of sawdust produced by the recipe (Will be put in the sawdust output slot) (Min count: 0, max count: 64) (If the count is set to 0, the sawdust output slot won't be used by the recipe)
 
 ### Sawmill with other secondary output item
@@ -228,34 +219,30 @@ Example for sawing Jukebox to get Oak Planks:
 ```json
 {
   "type": "energizedpower:sawmill",
-  "ingredient": {
-    "item": "minecraft:jukebox"
-  },
-  "output": {
-    "item": "minecraft:oak_planks",
+  "ingredient": "minecraft:jukebox",
+  "result": {
+    "id": "minecraft:oak_planks",
     "count": 8
   },
-  "secondaryOutput": {
-    "item": "minecraft:diamond",
+  "secondaryResult": {
+    "id": "minecraft:diamond",
     "count": 1
   }
 }
 ```
 - `type`: Must be set to `energizedpower:sawmill`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `output`: The output item stack (Min count: 1, max count: 64)
-- `secondaryOutput`: The secondary output item stack (Min count: 0, max count: 64), If the count is set to 0, no secondary output will be produced.
+- `result`: The output item stack (Min count: 1, max count: 64)
+- `secondaryResult`: The secondary output item stack (Min count: 0, max count: 64), If the count is set to 0, no secondary output will be produced.
 
 ## Compressor
 Example for compressing Copper Ingots to get Copper Plates:
 ```json
 {
   "type": "energizedpower:compressor",
-  "ingredient": {
-    "tag": "forge:ingots/copper"
-  },
-  "output": {
-    "item": "energizedpower:copper_plate"
+  "ingredient": "#c:ingots/copper",
+  "result": {
+    "id": "energizedpower:copper_plate"
   }
 }
 ```
@@ -263,19 +250,17 @@ Example for compressing Copper Ingots to get Copper Plates:
 Explanation:
 - `type`: Must be set to `energizedpower:compressor`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `output`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 64)
 
 ### Compressor with more than one count of the ingredient [v2.12.0 and newer]
 Example for compressing Stone Pebbles to get Cobblestone:
 ```json
 {
   "type": "energizedpower:compressor",
-  "ingredient": {
-    "item": "energizedpower:stone_pebble"
-  },
+  "ingredient": "energizedpower:stone_pebble",
   "inputCount": 16,
-  "output": {
-    "item": "minecraft:cobblestone"
+  "result": {
+    "id": "minecraft:cobblestone"
   }
 }
 ```
@@ -284,27 +269,25 @@ Explanation:
 - `type`: Must be set to `energizedpower:compressor`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `inputCount`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
-- `output`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 64)
 
 ## Plant Growth Chamber
 Example 1 for growing Beetroot Seeds to get Beetroots:
 ```json
 {
   "type": "energizedpower:plant_growth_chamber",
-  "ingredient": {
-    "item": "minecraft:beetroot_seeds"
-  },
+  "ingredient": "minecraft:beetroot_seeds",
   "ticks": 16000,
-  "outputs": [
+  "results": [
     {
-      "output": {
-        "item": "minecraft:beetroot_seeds"
+      "result": {
+        "id": "minecraft:beetroot_seeds"
       },
       "percentages": [1.0, 0.33, 0.33]
     },
     {
-      "output": {
-        "item": "minecraft:beetroot"
+      "result": {
+        "id": "minecraft:beetroot"
       },
       "percentages": [1.0, 0.75, 0.25, 0.25]
     }
@@ -316,20 +299,18 @@ Example 2 for growing Potato to get Potatoes:
 ```json
 {
   "type": "energizedpower:plant_growth_chamber",
-  "ingredient": {
-    "item": "minecraft:potato"
-  },
+  "ingredient": "minecraft:potato",
   "ticks": 16000,
-  "outputs": [
+  "results": [
     {
-      "output": {
-        "item": "minecraft:potato"
+      "result": {
+        "id": "minecraft:potato"
       },
       "percentages": [1.0, 0.75, 0.25, 0.25]
     },
     {
-      "output": {
-        "item": "minecraft:poisonous_potato"
+      "result": {
+        "id": "minecraft:poisonous_potato"
       },
       "percentages": [0.125]
     }
@@ -341,18 +322,16 @@ Explanation:
 - `type`: Must be set to `energizedpower:plant_growth_chamber`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `ticks`: The amount of ticks the recipe takes without using fertilizers
-- `outputs`: A list of outputs [Each contains an `output` and a `percentages` element]. More than 4 values can be used but excess items will vanish.
-  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
-  - `percentages`: An array of double values. If a percentage of 100% is used, it must be within the first 4 `outputs` elements to guarantee that it won't vanish. For details see: [percentages-value](#percentages-value).
+- `results`: A list of outputs [Each contains an `result` and a `percentages` element]. More than 4 values can be used but excess items will vanish.
+  - `result`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+  - `percentages`: An array of double values. If a percentage of 100% is used, it must be within the first 4 `results` elements to guarantee that it won't vanish. For details see: [percentages-value](#percentages-value).
 
 ### Plant Growth Chamber - Fertilizer
 Example Bone Meal fertilizer:
 ```json
 {
   "type": "energizedpower:plant_growth_chamber_fertilizer",
-  "ingredient": {
-    "item": "minecraft:bone_meal"
-  },
+  "ingredient": "minecraft:bone_meal",
   "speedMultiplier": 1.5,
   "energyConsumptionMultiplier": 3.0
 }
@@ -369,14 +348,14 @@ Example for generating energy from flowing lava:
 ```json
 {
   "type": "energizedpower:heat_generator",
-  "input": "minecraft:flowing_lava",
+  "ingredient": "minecraft:flowing_lava",
   "energy": 15
 }
 ```
 
 Explanation:
 - `type`: Must be set to `energizedpower:heat_generator`
-- `input`: Must be a single fluid id or a list of fluid ids (Flowing fluids are allowed too)
+- `ingredient`: Must be a single fluid id or a list of fluid ids (Flowing fluids are allowed too)
 - `energy`: The amount of energy produced per block face per tick
 
 ## Thermal Generator
@@ -384,14 +363,14 @@ Example for generating energy from lava:
 ```json
 {
   "type": "energizedpower:thermal_generator",
-  "input": "minecraft:lava",
+  "ingredient": "minecraft:lava",
   "energy": 20000
 }
 ```
 
 Explanation:
 - `type`: Must be set to `energizedpower:thermal_generator`
-- `input`: Must be a single fluid id or a list of fluid ids (Flowing fluids are allowed too)
+- `ingredient`: Must be a single fluid id or a list of fluid ids (Flowing fluids are allowed too)
 - `energy`: The amount of energy generated from 1000 mB (milli Buckets) of the input fluid(s)
 
 ## Pulverizer
@@ -399,12 +378,10 @@ Example 1 for pulverizing Gold ores to get Gold Dust:
 ```json
 {
   "type": "energizedpower:pulverizer",
-  "ingredient": {
-    "tag": "minecraft:gold_ores"
-  },
-  "output": {
-    "output": {
-      "item": "energizedpower:gold_dust"
+  "ingredient": "#minecraft:gold_ores",
+  "result": {
+    "result": {
+      "id": "energizedpower:gold_dust"
     },
     "percentages": [ 1.0, 1.0, 0.25 ]
   }
@@ -415,18 +392,16 @@ Example 2 for pulverizing Copper ores to get Copper Dust and Gold Dust:
 ```json
 {
   "type": "energizedpower:pulverizer",
-  "ingredient": {
-    "tag": "minecraft:copper_ores"
-  },
-  "output": {
-    "output": {
-      "item": "energizedpower:copper_dust"
+  "ingredient": "#minecraft:copper_ores",
+  "result": {
+    "result": {
+      "id": "energizedpower:copper_dust"
     },
     "percentages": [ 1.0, 1.0, 1.0, 1.0, 0.5, 0.5 ]
   },
-  "secondaryOutput": {
-    "output": {
-      "item": "energizedpower:gold_dust"
+  "secondaryResult": {
+    "result": {
+      "id": "energizedpower:gold_dust"
     },
     "percentages": [ 0.1 ],
     "percentagesAdvanced": [ 0.2 ]
@@ -437,12 +412,12 @@ Example 2 for pulverizing Copper ores to get Copper Dust and Gold Dust:
 Explanation:
 - `type`: Must be set to `energizedpower:pulverizer`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `output`: Must contain an item and a list of percentages
-  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+- `result`: Must contain an item and a list of percentages
+  - `result`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. At least one percentage must be 100%. For details see: [percentages-value](#percentages-value).
   - `percentagesAdvanced`: An array of double values which may or may not have the same count of elements as `percentages`. `percentagesAdvanced` will override `percentages` for the advanced version of the Pulverizer if `percentagesAdvanced` is present. At least one percentage must be 100%. For details see: [percentages-value](#percentages-value). [OPTIONAL]
-- `secondaryOutput`: Must contain an item and a list of percentages [OPTIONAL]
-  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+- `secondaryResult`: Must contain an item and a list of percentages [OPTIONAL]
+  - `result`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
   - `percentagesAdvanced`: An array of double values which may or may not have the same count of elements as `percentages`. `percentagesAdvanced` will override `percentages` for the advanced version of the Pulverizer if `percentagesAdvanced` is present. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value). [OPTIONAL]
 
@@ -452,8 +427,8 @@ Example for creating a Raw Gear Press Mold:
 {
   "type": "energizedpower:press_mold_maker",
   "clayCount": 4,
-  "output": {
-    "item": "energizedpower:raw_gear_press_mold"
+  "result": {
+    "id": "energizedpower:raw_gear_press_mold"
   }
 }
 ```
@@ -461,23 +436,19 @@ Example for creating a Raw Gear Press Mold:
 Explanation:
 - `type`: Must be set to `energizedpower:press_mold_maker`
 - `clayCount`: The amount of Clay Balls required to craft the Raw Press Mold (Min count: 1, max count: 64)
-- `output`: The output item stack (Should be in the `energizedpower:metal_press/raw_press_molds` tag and should have a smelting recipe for the non-raw version of the Press Mold (This should be in the `energizedpower:metal_press/press_molds` tag) which can be used in the Metal Press) (Min count: 1, max count: 64)
+- `result`: The output item stack (Should be in the `energizedpower:metal_press/raw_press_molds` tag and should have a smelting recipe for the non-raw version of the Press Mold (This should be in the `energizedpower:metal_press/press_molds` tag) which can be used in the Metal Press) (Min count: 1, max count: 64)
 
 ## Metal Press
 Example for pressing Copper Plates into Copper Wires:
 ```json
 {
   "type": "energizedpower:metal_press",
-  "ingredient": [
-    {
-      "tag": "forge:plates/copper"
-    }
-  ],
+  "ingredient": "#c:plates/copper",
   "pressMold": {
-    "item": "energizedpower:wire_press_mold"
+    "id": "energizedpower:wire_press_mold"
   },
-  "output": {
-    "item": "energizedpower:copper_wire",
+  "result": {
+    "id": "energizedpower:copper_wire",
     "count": 3
   }
 }
@@ -487,24 +458,20 @@ Explanation:
 - `type`: Must be set to `energizedpower:metal_press`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `pressMold`: The Press Mold item stack (Must be in the `energizedpower:metal_press/press_molds` tag) (Will not be consumed by the recipe; Count must always be 1)
-- `output`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 64)
 
 ### Metal Press with more than one count of the ingredient
 Example for pressing Iron Plates into Iron Gear:
 ```json
 {
   "type": "energizedpower:metal_press",
-  "ingredient": [
-    {
-      "tag": "forge:plates/iron"
-    }
-  ],
+  "ingredient": "#c:plates/iron",
   "inputCount": 2,
   "pressMold": {
-    "item": "energizedpower:gear_press_mold"
+    "id": "energizedpower:gear_press_mold"
   },
-  "output": {
-    "item": "energizedpower:iron_gear"
+  "result": {
+    "id": "energizedpower:iron_gear"
   }
 }
 ```
@@ -514,7 +481,7 @@ Explanation:
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `inputCount`: The count of the ingredient (Min count: 1, max count: 64)
 - `pressMold`: The Press Mold item stack (Must be in the `energizedpower:metal_press/press_molds` tag) (Will not be consumed by the recipe; Count must always be 1)
-- `output`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 64)
 
 ## Stone Solidifier
 Example for creating Cobblestones:
@@ -523,8 +490,8 @@ Example for creating Cobblestones:
   "type": "energizedpower:stone_solidifier",
   "waterAmount": 50,
   "lavaAmount": 50,
-  "output": {
-    "item": "minecraft:cobblestone"
+  "result": {
+    "id": "minecraft:cobblestone"
   }
 }
 ```
@@ -532,35 +499,29 @@ Explanation:
 - `type`: Must be set to `energizedpower:stone_solidifier`
 - `waterAmount`: The amount in mB (milli Buckets) of Water consumed by the recipe (Min amount: 1 mB)
 - `lavaAmount`: The amount in mB (milli Buckets) of Lava consumed by the recipe (Min amount: 1 mB)
-- `output`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 64)
 
 ## Assembling Machine
 Example 1 for assembling Processing Units:
 ```json
 {
   "type": "energizedpower:assembling_machine",
-  "inputs": [
+  "ingredients": [
     {
-      "input": {
-        "item": "energizedpower:advanced_circuit"
-      },
+      "ingredient": "energizedpower:advanced_circuit",
       "count": 4
     },
     {
-      "input": {
-        "tag": "forge:wires/energized_gold"
-      },
+      "ingredient": "#c:wires/energized_gold",
       "count": 6
     },
     {
-      "input": {
-        "tag": "forge:silicon"
-      },
+      "ingredient": "#c:silicon",
       "count": 6
     }
   ],
-  "output": {
-    "item": "energizedpower:processing_unit"
+  "result": {
+    "id": "energizedpower:processing_unit"
   }
 }
 ```
@@ -568,55 +529,45 @@ Example 2 for assembling Crystal Matrices:
 ```json
 {
   "type": "energizedpower:assembling_machine",
-  "inputs": [
+  "ingredients": [
     {
-      "input": {
-        "tag": "forge:gems/amethyst"
-      },
+      "ingredient": "#c:gems/amethyst",
       "count": 6
     },
     {
-      "input": {
-        "tag": "forge:gems/diamond"
-      },
+      "ingredient": "#c:gems/diamond",
       "count": 2
     },
     {
-      "input": {
-        "tag": "forge:gems/emerald"
-      },
+      "ingredient": "#c:gems/emerald",
       "count": 2
     },
     {
-      "input": {
-        "tag": "forge:dusts/redstone"
-      }
+      "ingredient": "#c:dusts/redstone"
     }
   ],
-  "output": {
-    "item": "energizedpower:crystal_matrix"
+  "result": {
+    "id": "energizedpower:crystal_matrix"
   }
 }
 ```
 Explanation:
 - `type`: Must be set to `energizedpower:assembling_machine`
-- `inputs`: A list of inputs [Each contains an `input` element and an optional `count` element] (There can be multiple entries with the same or overlapping ingredients) (There must be at least one and at most four inputs)
-  - `input`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+- `ingredients`: A list of inputs [Each contains an `ingredient` element and an optional `count` element] (There can be multiple entries with the same or overlapping ingredients) (There must be at least one and at most four inputs)
+  - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
   - `count`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
-- `output`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 64)
 
 ## Crystal Growth Chamber
 Example 1 for growing Amethyst Shards:
 ```json
 {
   "type": "energizedpower:crystal_growth_chamber",
-  "ingredient": {
-    "tag": "forge:gems/amethyst"
-  },
+  "ingredient": "#c:gems/amethyst",
   "ticks": 16000,
-  "output": {
-    "output": {
-      "item": "minecraft:amethyst_shard"
+  "result": {
+    "result": {
+      "id": "minecraft:amethyst_shard"
     },
     "percentages": [1.0, 1.0, 0.67, 0.5, 0.25, 0.125]
   }
@@ -626,14 +577,12 @@ Example 2 for growing Budding Amethysts:
 ```json
 {
   "type": "energizedpower:crystal_growth_chamber",
-  "ingredient": {
-    "tag": "forge:storage_blocks/amethyst"
-  },
+  "ingredient": "#c:storage_blocks/amethyst",
   "inputCount": 4,
   "ticks": 32000,
-  "output": {
-    "output": {
-      "item": "minecraft:budding_amethyst"
+  "result": {
+    "result": {
+      "id": "minecraft:budding_amethyst"
     },
     "percentages": [0.25]
   }
@@ -644,8 +593,8 @@ Explanation:
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `inputCount`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
 - `ticks`: The amount of ticks the recipe takes
-- `output`: A single object with `output` and `percentages` elements
-  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+- `result`: A single object with `result` and `percentages` elements
+  - `result`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
 
 ## Filtration Plant
@@ -654,15 +603,15 @@ Example for filtering Raw Copper from Dirty Water:
 {
   "type": "energizedpower:filtration_plant",
   "icon": "minecraft:raw_copper",
-  "output": {
-    "output": {
-      "item": "minecraft:cobblestone"
+  "result": {
+    "result": {
+      "id": "minecraft:cobblestone"
     },
     "percentages": [ 0.33 ]
   },
-  "secondaryOutput": {
-    "output": {
-      "item": "minecraft:raw_copper"
+  "secondaryResult": {
+    "result": {
+      "id": "minecraft:raw_copper"
     },
     "percentages": [ 0.05 ]
   }
@@ -672,11 +621,11 @@ Example for filtering Raw Copper from Dirty Water:
 Explanation:
 - `type`: Must be set to `energizedpower:filtration_plant`
 - `icon`: Must be an item id which will be displayed as an icon in the recipe selector in the Filtration Plant GUI
-- `output`: Must contain an item and a list of percentages
-  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+- `result`: Must contain an item and a list of percentages
+  - `result`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
-- `secondaryOutput`: Must contain an item and a list of percentages [OPTIONAL]
-  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+- `secondaryResult`: Must contain an item and a list of percentages [OPTIONAL]
+  - `result`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
 
 ## Fluid Transposer [v2.11.0 and newer]
@@ -685,11 +634,9 @@ Example 1 for emptying Water from Wet Sponges:
 {
   "type": "energizedpower:fluid_transposer",
   "mode": "EMPTYING",
-  "ingredient": {
-    "item": "minecraft:wet_sponge"
-  },
-  "output": {
-    "item": "minecraft:sponge"
+  "ingredient": "minecraft:wet_sponge",
+  "result": {
+    "id": "minecraft:sponge"
   },
   "fluid": {
     "id": "minecraft:water",
@@ -704,10 +651,10 @@ Example 2 for filling Sponges with Water:
   "type": "energizedpower:fluid_transposer",
   "mode": "FILLING",
   "ingredient": {
-    "item": "minecraft:sponge"
+    "id": "minecraft:sponge"
   },
-  "output": {
-    "item": "minecraft:wet_sponge"
+  "result": {
+    "id": "minecraft:wet_sponge"
   },
   "fluid": {
     "id": "minecraft:water",
@@ -720,7 +667,7 @@ Explanation:
 - `type`: Must be set to `energizedpower:fluid_transposer`
 - `mode`: Must be `EMPTYING` for the emptying mode (Item -> Item + Fluid) and `FILLING` for the filling mode (Item + Fluid -> Item)
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `output`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 64)
 - `fluid`: The fluid stack (output for emptying mode and input for filling mode)
 
 ## Alloy Furnace [v2.12.0 and newer]
@@ -728,33 +675,29 @@ Example for smelting Steel Ingots:
 ```json
 {
   "type": "energizedpower:alloy_furnace",
-  "inputs": [
+  "ingredients": [
     {
-      "input": {
-        "tag": "c:ingots/iron"
-      }
+      "ingredient": "#c:ingots/iron"
     },
     {
-      "input": {
-        "tag": "minecraft:coals"
-      },
+      "ingredient": "#minecraft:coals",
       "count": 3
     }
   ],
   "ticks": 1000,
-  "output": {
-    "item": "energizedpower:steel_ingot"
+  "result": {
+    "id": "energizedpower:steel_ingot"
   }
 }
 ```
 
 Explanation:
 - `type`: Must be set to `energizedpower:alloy_furnace`
-- `inputs`: A list of inputs [Each contains an `input` element and an optional `count` element] (There can be multiple entries with the same or overlapping ingredients) (There must be at least one and at most three inputs)
-  - `input`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+- `ingredients`: A list of inputs [Each contains an `ingredient` element and an optional `count` element] (There can be multiple entries with the same or overlapping ingredients) (There must be at least one and at most three inputs)
+  - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
   - `count`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
 - `ticks`: The amount of ticks the recipe takes
-- `output`: The output item stack (Min count: 1, max count: 64)
-- `secondaryOutput`: Must contain an item and a list of percentages [OPTIONAL]
-  - `output`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
+- `result`: The output item stack (Min count: 1, max count: 64)
+- `secondaryResult`: Must contain an item and a list of percentages [OPTIONAL]
+  - `result`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
