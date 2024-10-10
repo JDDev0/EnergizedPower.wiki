@@ -6,9 +6,10 @@ Everything including recipes, the energized power book, and other values (energy
 - All configuration files are located in the `energizedpower` directory inside the `config` directory of the game instance.
 
 # Recipes and Data
-Due to the massive changes in Vanilla 1.20.5, recipe and other datapack files have a different set of fields since MC 1.20.5:
-- See [Recipes and Data (MC 1.20.4 and older)](https://github.com/JDDev0/EnergizedPower/wiki/Recipes-and-Data-(MC-1.20.4-and-older)) for MC versions 1.20.4 and older
-- See [Recipes and Data (MC 1.20.5 and newer)](https://github.com/JDDev0/EnergizedPower/wiki/Recipes-and-Data-(MC-1.20.5-and-newer)) for MC versions 1.20.5 and newer
+Due to the changes in Vanilla, recipe and other datapack files have a different set of fields in different MC versions:
+- See [Recipes and Data (v1)](https://github.com/JDDev0/EnergizedPower/wiki/Recipes-and-Data-(v1)) for MC versions 1.20.4 and older
+- See [Recipes and Data (v2)](https://github.com/JDDev0/EnergizedPower/wiki/Recipes-and-Data-(v2)) for MC versions 1.20.5 to 1.21.1
+- See [Recipes and Data (v3)](https://github.com/JDDev0/EnergizedPower/wiki/Recipes-and-Data-(v3)) for MC versions 1.21.1 and newer
 
 # Energized Power Book
 Folder: `assets/<name>/book_pages/chapters/<####_chapter_id>/<####_sub_chapter_id>/.../<####_page_id>.json`<br>
