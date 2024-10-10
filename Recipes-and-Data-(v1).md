@@ -1,4 +1,4 @@
-Due to the massive changes in Vanilla 1.20.5, recipe and other datapack files have a different set of fields since MC 1.20.5:
+Due to the changes in Vanilla, recipe and other datapack files have a different set of fields in different MC versions:
 This is the page version for MC 1.20.4 and older.
 
 # Recipes
