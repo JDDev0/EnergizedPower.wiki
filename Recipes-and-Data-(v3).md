@@ -177,7 +177,7 @@ Explanation:
 - `type`: Must be set to `energizedpower:energizer`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
 - `energy`: The amount of energy in FE which is required to charge the ingredient
-- `result`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 99)
 
 ## Crusher
 Example for crushing Cobbelstone blocks to get Gravel:
@@ -194,7 +194,7 @@ Example for crushing Cobbelstone blocks to get Gravel:
 Explanation:
 - `type`: Must be set to `energizedpower:crusher`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `result`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 99)
 
 ## Sawmill
 Example for sawing Oak Logs to get Oak Planks:
@@ -211,8 +211,8 @@ Example for sawing Oak Logs to get Oak Planks:
 ```
 - `type`: Must be set to `energizedpower:sawmill`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `result`: The output item stack (Min count: 1, max count: 64)
-- `sawdustAmount`: The amount of sawdust produced by the recipe (Will be put in the sawdust output slot) (Min count: 0, max count: 64) (If the count is set to 0, the sawdust output slot won't be used by the recipe)
+- `result`: The output item stack (Min count: 1, max count: 99)
+- `sawdustAmount`: The amount of sawdust produced by the recipe (Will be put in the sawdust output slot) (Min count: 0, max count: 99) (If the count is set to 0, the sawdust output slot won't be used by the recipe)
 
 ### Sawmill with other secondary output item
 Example for sawing Jukebox to get Oak Planks:
@@ -232,33 +232,18 @@ Example for sawing Jukebox to get Oak Planks:
 ```
 - `type`: Must be set to `energizedpower:sawmill`
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `result`: The output item stack (Min count: 1, max count: 64)
-- `secondaryResult`: The secondary output item stack (Min count: 0, max count: 64), If the count is set to 0, no secondary output will be produced.
+- `result`: The output item stack (Min count: 1, max count: 99)
+- `secondaryResult`: The secondary output item stack (Min count: 0, max count: 99), If the count is set to 0, no secondary output will be produced.
 
-## Compressor
-Example for compressing Copper Ingots to get Copper Plates:
-```json
-{
-  "type": "energizedpower:compressor",
-  "ingredient": "#c:ingots/copper",
-  "result": {
-    "id": "energizedpower:copper_plate"
-  }
-}
-```
-
-Explanation:
-- `type`: Must be set to `energizedpower:compressor`
-- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `result`: The output item stack (Min count: 1, max count: 64)
-
-### Compressor with more than one count of the ingredient [v2.12.0 and newer]
+### Compressor
 Example for compressing Stone Pebbles to get Cobblestone:
 ```json
 {
   "type": "energizedpower:compressor",
-  "ingredient": "energizedpower:stone_pebble",
-  "inputCount": 16,
+  "ingredient": {
+    "ingredient": "energizedpower:stone_pebble",
+    "count": 16
+  },
   "result": {
     "id": "minecraft:cobblestone"
   }
@@ -267,9 +252,10 @@ Example for compressing Stone Pebbles to get Cobblestone:
 
 Explanation:
 - `type`: Must be set to `energizedpower:compressor`
-- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `inputCount`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
-- `result`: The output item stack (Min count: 1, max count: 64)
+- `ingredient`: Must contain a single ingredient with count object:
+  - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+  - `count`: The count of the ingredient (Min count: 1, max count: 99) [OPTIONAL]
+- `result`: The output item stack (Min count: 1, max count: 99)
 
 ## Plant Growth Chamber
 Example 1 for growing Beetroot Seeds to get Beetroots:
@@ -435,38 +421,18 @@ Example for creating a Raw Gear Press Mold:
 
 Explanation:
 - `type`: Must be set to `energizedpower:press_mold_maker`
-- `clayCount`: The amount of Clay Balls required to craft the Raw Press Mold (Min count: 1, max count: 64)
-- `result`: The output item stack (Should be in the `energizedpower:metal_press/raw_press_molds` tag and should have a smelting recipe for the non-raw version of the Press Mold (This should be in the `energizedpower:metal_press/press_molds` tag) which can be used in the Metal Press) (Min count: 1, max count: 64)
+- `clayCount`: The amount of Clay Balls required to craft the Raw Press Mold (Min count: 1, max count: 99)
+- `result`: The output item stack (Should be in the `energizedpower:metal_press/raw_press_molds` tag and should have a smelting recipe for the non-raw version of the Press Mold (This should be in the `energizedpower:metal_press/press_molds` tag) which can be used in the Metal Press) (Min count: 1, max count: 99)
 
 ## Metal Press
-Example for pressing Copper Plates into Copper Wires:
-```json
-{
-  "type": "energizedpower:metal_press",
-  "ingredient": "#c:plates/copper",
-  "pressMold": {
-    "id": "energizedpower:wire_press_mold"
-  },
-  "result": {
-    "id": "energizedpower:copper_wire",
-    "count": 3
-  }
-}
-```
-
-Explanation:
-- `type`: Must be set to `energizedpower:metal_press`
-- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `pressMold`: The Press Mold item stack (Must be in the `energizedpower:metal_press/press_molds` tag) (Will not be consumed by the recipe; Count must always be 1)
-- `result`: The output item stack (Min count: 1, max count: 64)
-
-### Metal Press with more than one count of the ingredient
 Example for pressing Iron Plates into Iron Gear:
 ```json
 {
   "type": "energizedpower:metal_press",
-  "ingredient": "#c:plates/iron",
-  "inputCount": 2,
+  "ingredient": {
+    "ingredient": "#c:plates/iron",
+    "count": 2
+  },
   "pressMold": {
     "id": "energizedpower:gear_press_mold"
   },
@@ -478,10 +444,11 @@ Example for pressing Iron Plates into Iron Gear:
 
 Explanation:
 - `type`: Must be set to `energizedpower:metal_press`
-- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `inputCount`: The count of the ingredient (Min count: 1, max count: 64)
+- `ingredient`: Must contain a single ingredient with count object:
+  - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+  - `count`: The count of the ingredient (Min count: 1, max count: 99) [OPTIONAL]
 - `pressMold`: The Press Mold item stack (Must be in the `energizedpower:metal_press/press_molds` tag) (Will not be consumed by the recipe; Count must always be 1)
-- `result`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 99)
 
 ## Stone Solidifier
 Example for creating Cobblestones:
@@ -499,7 +466,7 @@ Explanation:
 - `type`: Must be set to `energizedpower:stone_solidifier`
 - `waterAmount`: The amount in mB (milli Buckets) of Water consumed by the recipe (Min amount: 1 mB)
 - `lavaAmount`: The amount in mB (milli Buckets) of Lava consumed by the recipe (Min amount: 1 mB)
-- `result`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 99)
 
 ## Assembling Machine
 Example 1 for assembling Processing Units:
@@ -555,15 +522,17 @@ Explanation:
 - `type`: Must be set to `energizedpower:assembling_machine`
 - `ingredients`: A list of inputs [Each contains an `ingredient` element and an optional `count` element] (There can be multiple entries with the same or overlapping ingredients) (There must be at least one and at most four inputs)
   - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-  - `count`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
-- `result`: The output item stack (Min count: 1, max count: 64)
+  - `count`: The count of the ingredient (Min count: 1, max count: 99) [OPTIONAL]
+- `result`: The output item stack (Min count: 1, max count: 99)
 
 ## Crystal Growth Chamber
 Example 1 for growing Amethyst Shards:
 ```json
 {
   "type": "energizedpower:crystal_growth_chamber",
-  "ingredient": "#c:gems/amethyst",
+  "ingredient": {
+    "ingredient": "#c:gems/amethyst"
+  },
   "ticks": 16000,
   "result": {
     "result": {
@@ -577,8 +546,10 @@ Example 2 for growing Budding Amethysts:
 ```json
 {
   "type": "energizedpower:crystal_growth_chamber",
-  "ingredient": "#c:storage_blocks/amethyst",
-  "inputCount": 4,
+  "ingredient": {
+    "ingredient": "#c:storage_blocks/amethyst",
+    "count": 4
+  },
   "ticks": 32000,
   "result": {
     "result": {
@@ -590,8 +561,9 @@ Example 2 for growing Budding Amethysts:
 ```
 Explanation:
 - `type`: Must be set to `energizedpower:crystal_growth_chamber`
-- `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `inputCount`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
+- `ingredient`: Must contain a single ingredient with count object:
+  - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
+  - `count`: The count of the ingredient (Min count: 1, max count: 99) [OPTIONAL]
 - `ticks`: The amount of ticks the recipe takes
 - `result`: A single object with `result` and `percentages` elements
   - `result`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
@@ -628,7 +600,7 @@ Explanation:
   - `result`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
 
-## Fluid Transposer [v2.11.0 and newer]
+## Fluid Transposer
 Example 1 for emptying Water from Wet Sponges:
 ```json
 {
@@ -650,9 +622,7 @@ Example 2 for filling Sponges with Water:
 {
   "type": "energizedpower:fluid_transposer",
   "mode": "FILLING",
-  "ingredient": {
-    "id": "minecraft:sponge"
-  },
+  "ingredient": "minecraft:sponge",
   "result": {
     "id": "minecraft:wet_sponge"
   },
@@ -667,10 +637,10 @@ Explanation:
 - `type`: Must be set to `energizedpower:fluid_transposer`
 - `mode`: Must be `EMPTYING` for the emptying mode (Item -> Item + Fluid) and `FILLING` for the filling mode (Item + Fluid -> Item)
 - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-- `result`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 99)
 - `fluid`: The fluid stack (output for emptying mode and input for filling mode)
 
-## Alloy Furnace [v2.12.0 and newer]
+## Alloy Furnace
 Example for smelting Steel Ingots:
 ```json
 {
@@ -695,9 +665,9 @@ Explanation:
 - `type`: Must be set to `energizedpower:alloy_furnace`
 - `ingredients`: A list of inputs [Each contains an `ingredient` element and an optional `count` element] (There can be multiple entries with the same or overlapping ingredients) (There must be at least one and at most three inputs)
   - `ingredient`: Must contain a single ingredient object (a single item/tag or a list of items/tags)
-  - `count`: The count of the ingredient (Min count: 1, max count: 64) [OPTIONAL]
+  - `count`: The count of the ingredient (Min count: 1, max count: 99) [OPTIONAL]
 - `ticks`: The amount of ticks the recipe takes
-- `result`: The output item stack (Min count: 1, max count: 64)
+- `result`: The output item stack (Min count: 1, max count: 99)
 - `secondaryResult`: Must contain an item and a list of percentages [OPTIONAL]
   - `result`: The output item stack (Count must be 1, because the count is determined by the `percentages` element)
   - `percentages`: An array of double values. May or may not contain a percentage of 100%. For details see: [percentages-value](#percentages-value).
