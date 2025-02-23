@@ -2,7 +2,7 @@ Welcome to the EnergizedPower wiki!
 
 This wiki is currently [WIP].
 
-If you a new to the mod, checkout the [Newbies](https://github.com/JDDev0/EnergizedPower/wiki/Newbies) page.
+If you are new to the mod, checkout the [Newbies](https://github.com/JDDev0/EnergizedPower/wiki/Newbies) page.
 
 If you are a player, you should use the Energized Power Book. It can be crafted by combining a book and a basic machine frame. Alternatively you can get it in the electrician house.
 
