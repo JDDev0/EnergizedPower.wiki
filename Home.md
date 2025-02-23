@@ -1,1 +1,1 @@
-This wiki is out of date! Please checkout the new wiki here: [JDDev0's Wiki - Energized Power](https://wiki.jddev0.com/books/energized-power).
+This wiki is out of date! Please checkout the new wiki here: [Home](https://wiki.jddev0.com/books/energized-power/page/home).
