@@ -1,1 +1,1 @@
-This wiki is out of date! Please checkout the new wiki here: [Newbies](https://wiki.jddev0.com/books/energized-power/page/newbies).
+This wiki is out of date! Please checkout the new wiki here: [Modder & Modpack Creators](https://wiki.jddev0.com/books/energized-power/page/modder-modpack-creators).
